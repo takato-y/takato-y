@@ -8,19 +8,51 @@
 
 ## ポートフォリオ
 
+### 業務システム
+
+申請・承認や受注の管理など、複数の人や工程にまたがる業務を回す仕組みです。
+
 | リポジトリ | できること | 主な技術 |
 |---|---|---|
 | [order-intake-system](https://github.com/takato-y/order-intake-system) | 受注メールを生成AIで読み取って登録し、月末に顧客別・商品別の集計と Excel の帳票まで作る | n8n・生成AI・Python（FastAPI）・SQLite（SQL Server 用の定義も用意）・Excel VBA・Docker |
 | [m365-equipment-lending](https://github.com/takato-y/m365-equipment-lending) | 備品・PC の貸出を Power Apps で申請し、承認・返却期限の督促・故障の受付・月次の集計まで Microsoft 365 の中で自動で回す（実際の環境で通しの動作を確認済み。社員の権限の分離は未確認） | Power Apps・Power Automate・SharePoint・Teams・Planner・Forms・Python |
 | [gas-approval-workflow](https://github.com/takato-y/gas-approval-workflow) | Google フォームの申請を金額に応じた承認者へ回し、なりすましを防ぐリンクで承認・却下する（Google 上では主な流れを確認済み） | Google Apps Script（TypeScript）・HTML |
+
+### AI 活用
+
+社内の文書や問い合わせメールを、生成AIで扱う仕組みです。受注メールの読み取りに生成AIを使う例は、上の「業務システム」の order-intake-system にあります。
+
+| リポジトリ | できること | 主な技術 |
+|---|---|---|
 | [rag-document-qa](https://github.com/takato-y/rag-document-qa) | 社内規程・マニュアルから根拠つきで答え、書かれていないことには答えない AI 検索チャット | Python（FastAPI）・TypeScript・ローカル LLM（Ollama） |
-| [sales-dashboard-streamlit](https://github.com/takato-y/sales-dashboard-streamlit) | 売上 CSV を読み込み、売上・粗利・前年同月比・ABC 分析を表示して Excel・印刷用ページに出力する | Python・SQL（SQLite）・Streamlit |
-| [web-data-collector](https://github.com/takato-y/web-data-collector) | Web の価格・在庫を robots.txt を守って定期収集し、変化を Excel とチャットへの通知で知らせる | TypeScript（Playwright）・Python・PowerShell |
 | [n8n-ai-mail-triage](https://github.com/takato-y/n8n-ai-mail-triage) | 問い合わせメールを生成AIで分類し、要点の抽出・担当の振り分け・返信の下書きまで行う | n8n・生成AI |
+
+### 集計・データ収集
+
+売上や価格などのデータを集め、表・グラフ・帳票にまとめたり、変化を知らせたりする仕組みです。
+
+| リポジトリ | できること | 主な技術 |
+|---|---|---|
+| [sales-dashboard-streamlit](https://github.com/takato-y/sales-dashboard-streamlit) | 売上 CSV を読み込み、売上・粗利・前年同月比・ABC 分析を表示して Excel・印刷用ページに出力する | Python・SQL（SQLite）・Streamlit |
 | [excel-vba-report-automation](https://github.com/takato-y/excel-vba-report-automation) | 月別の売上ファイル（CSV・Excel）をボタン1つで取りまとめ、集計帳票と PDF を作る | Excel VBA |
-| [windows-automation-scripts](https://github.com/takato-y/windows-automation-scripts) | ファイルの仕分け・定期実行の登録・CSV の整形・ログの集計を行う Windows 業務の自動化ツール集 | PowerShell・Python |
+| [web-data-collector](https://github.com/takato-y/web-data-collector) | Web の価格・在庫を robots.txt を守って定期収集し、変化を Excel とチャットへの通知で知らせる | TypeScript（Playwright）・Python・PowerShell |
+
+### Windows ツール
+
+Windows のパソコンで行う、リストの比較・ファイルの整理・定期実行などの作業を助けるツールです。
+
+| リポジトリ | できること | 主な技術 |
+|---|---|---|
 | [csv-diff-checker](https://github.com/takato-y/csv-diff-checker) | 先月と今月の商品リストのような2つのリストを比べ、増えた行・なくなった行・変わった項目を色分けして一覧にする Windows アプリ（配布用 EXE あり） | C#（.NET 10・WinForms）・MVP 構成 |
-| [FishingNote](https://github.com/takato-y/FishingNote) | 釣りの道具の管理・出発前の持ち物チェック・釣果のワンタップ記録・近くの釣り場探しを1つにまとめ、データを端末の中だけに置く Android アプリ（インターネットの権限なし。バックアップはパスワードで暗号化できる。エミュレータで動作を確認、ストアには未公開） | Kotlin・Jetpack Compose・Room |
+| [windows-automation-scripts](https://github.com/takato-y/windows-automation-scripts) | ファイルの仕分け・定期実行の登録・CSV の整形・ログの集計を行う Windows 業務の自動化ツール集 | PowerShell・Python |
+
+### スマートフォンアプリ
+
+業務用ではなく、個人で使う釣りのアプリです。設計書・自動テスト・変更点の一覧はほかのリポジトリと同じようにそろえていますが、障害対応手順書の項目と、開発の履歴の残し方は一部異なります。
+
+| リポジトリ | できること | 主な技術 |
+|---|---|---|
+| [FishingNote](https://github.com/takato-y/FishingNote) | 釣りの道具の管理・出発前の持ち物チェック・釣果のワンタップ記録・近くの釣り場探しを1つにまとめ、データを端末の中だけに置く Android アプリ（インターネットの権限なし。バックアップはパスワードで暗号化できる。画面と主な動作をエミュレータで確認、地図アプリへの受け渡しなどは未確認、ストアには未公開） | Kotlin・Jetpack Compose・Room |
 
 ## 画面の様子
 
